@@ -1,2 +1,4 @@
 [theme]
-base="dark"
+base="light"
+primaryColor="#2f5d50"
+backgroundColor="#faf8f3"

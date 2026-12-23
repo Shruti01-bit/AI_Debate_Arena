@@ -47,3 +47,7 @@ On macOS or Linux, use `export GROQ_API_KEY="your_key"` for step 3.
 - A stronger model on one side can make a debate unfair.
 - Five test claims are too few to draw firm conclusions.
 - Preview models and free-tier limits can change.
+## LIVE APP URL
+https://aidebatearena-cqh39gwibs32cxujtqgpct.streamlit.app/
+
+## Connect: Linkedin[www.linkedin.com/in/shruti-srivastva]

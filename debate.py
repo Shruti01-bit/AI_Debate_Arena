@@ -3,7 +3,7 @@ import json, os, sys
 from openai import OpenAI
 
 MODEL = os.getenv("MODEL", "openai/gpt-oss-20b")                # PRO
-CON_MODEL = os.getenv("CON_MODEL", "qwen/qwen3.6-27b")          # CON
+CON_MODEL = os.getenv("CON_MODEL", "qwen/qwen3.8-27b")          # CON
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", "openai/gpt-oss-120b")   # Judge
 
 PRO = "You argue FOR the motion. Rebut your opponent's latest point. Max 120 words. Never invent statistics."

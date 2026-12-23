@@ -1,25 +1,49 @@
 # AI Debate Arena
 
-A multi-agent system with three agents: PRO, CON and a Judge.
-The judge decides whether another round is needed and what it should focus on.
+A multi-agent system where two agents debate a motion and a judge
+decides whether another round is needed.
 
     motion -> PRO <-> CON -> Judge -> verdict
                ^               |
                +-- follow-up --+
 
-## Run
+## Agents
+
+| Agent | Role                              | Default model       |
+|-------|-----------------------------------|---------------------|
+| PRO   | Argues for the motion             | openai/gpt-oss-20b  |
+| CON   | Argues against the motion         | qwen/qwen3.8-27b   |
+| Judge | Scores, asks follow-ups, decides  | openai/gpt-oss-120b |
+
+Override them with the `MODEL`, `CON_MODEL` and `JUDGE_MODEL` environment variables.
+
+## Setup (Windows PowerShell)
+
 1. Get an API key from https://console.groq.com
 2. `pip install -r requirements.txt`
-3. `export GROQ_API_KEY=your_key` (PowerShell: `$env:GROQ_API_KEY="your_key"`)
-4. `streamlit run app.py` or `python debate.py "Your motion"`
-5. `python evaluate.py` to compare against a single prompt
+3. `$env:GROQ_API_KEY="your_key"`
 
-Set the `MODEL` environment variable to use another model.
+On macOS or Linux, use `export GROQ_API_KEY="your_key"` for step 3.
 
-## Results
-Add your evaluate.py output here.
+## Run
+
+- Web app: `streamlit run app.py`
+- Terminal: `python debate.py "Your motion"`
+- Evaluation: `python evaluate.py`
+
+## Evaluation
+
+`evaluate.py` compares the debate system with a single prompt
+(gpt-oss-20b) on true/false claims.
+
+| System        | Correct | Time    |
+|---------------|---------|---------|
+| Single prompt | _ / 5   | _ s     |
+| Debate        | _ / 5   | _ s     |
 
 ## Limitations
-- Agents share one model, so they can share the same mistakes.
+
 - The judge has no fact-checking tool and may reward persuasive but wrong arguments.
-- Free-tier rate limits make runs slow or make them fail.
+- A stronger model on one side can make a debate unfair.
+- Five test claims are too few to draw firm conclusions.
+- Preview models and free-tier limits can change.
